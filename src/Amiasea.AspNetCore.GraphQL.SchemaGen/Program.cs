@@ -1,5 +1,5 @@
 using Wolverine;
-using Amiasea.Tannin.Host.Api.GraphQL;
+using Amiasea.AspNetCore.GraphQL.SchemaGen;
 
 if (args.Length == 0)
 {

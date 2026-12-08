@@ -1,6 +1,6 @@
 using HotChocolate.Execution;
 
-namespace Amiasea.Tannin.Host.Api.GraphQL;
+namespace Amiasea.AspNetCore.GraphQL.SchemaGen;
 
 public sealed class GraphQLSchemaExporter(
     GraphQLSchemaCatalog catalog,

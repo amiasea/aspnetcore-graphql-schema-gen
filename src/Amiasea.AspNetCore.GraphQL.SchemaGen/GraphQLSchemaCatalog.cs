@@ -1,7 +1,7 @@
 using HotChocolate.Execution.Configuration;
 using Microsoft.Extensions.Options;
 
-namespace Amiasea.Tannin.Host.Api.GraphQL;
+namespace Amiasea.AspNetCore.GraphQL.SchemaGen;
 
 public sealed class GraphQLSchemaCatalog(IServiceProvider services)
 {
