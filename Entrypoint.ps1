@@ -13,6 +13,7 @@ Write-Host "NuGet Config Exists: $(Test-Path $nugetConfig)"
 if ([string]::IsNullOrWhiteSpace($env:CapabilityProjects)) {
     throw "CapabilityProjects must be supplied."
 }
+$escapedCapabilityProjects = $env:CapabilityProjects -replace ';', '%3B'
 
 if ($args.Count -lt 1) {
     throw "Usage: SchemaGen <output-directory>"
@@ -24,7 +25,7 @@ Write-Host "Output Directory: '$outputDirectory' (Exists: $(Test-Path $outputDir
 Write-Host "=== Step 1: dotnet restore ==="
 dotnet restore $project `
     --configfile $nugetConfig `
-    "-p:CapabilityProjects=$env:CapabilityProjects" `
+    "-p:CapabilityProjects=$escapedCapabilityProjects" `
     "-p:UseArtifactsOutput=true" `
     "-p:ArtifactsPath=$artifactsPath"
 Write-Host "dotnet restore exit code: $LASTEXITCODE"
@@ -33,7 +34,7 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Host "=== Step 2: dotnet build ==="
 dotnet build $project `
     --no-restore `
-    "-p:CapabilityProjects=$env:CapabilityProjects" `
+    "-p:CapabilityProjects=$escapedCapabilityProjects" `
     "-p:UseArtifactsOutput=true" `
     "-p:ArtifactsPath=$artifactsPath"
 Write-Host "dotnet build exit code: $LASTEXITCODE"
@@ -51,7 +52,7 @@ Write-Host "=== Step 4: dotnet run ==="
 dotnet run --project $project `
     --no-build `
     --no-restore `
-    "-p:CapabilityProjects=$env:CapabilityProjects" `
+    "-p:CapabilityProjects=$escapedCapabilityProjects" `
     "-p:UseArtifactsOutput=true" `
     "-p:ArtifactsPath=$artifactsPath" `
     -- $outputDirectory
