@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="$(CapabilityProjects)" />
+    <ProjectReference Include="$([System.String]::Copy('$(CapabilityProjects)').Split(';'))" />
   </ItemGroup>
 
 </Project>
